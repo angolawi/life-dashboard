@@ -17,12 +17,13 @@ import {
   Trash2, 
   Heart, 
   CheckCircle2, 
-  Dumbbell,
-  Apple,
-  Clock,
-  Sparkles,
-  Flame,
-  Award
+  Dumbbell, 
+  Apple, 
+  Clock, 
+  Sparkles, 
+  Flame, 
+  Award,
+  X
 } from 'lucide-react';
 import { BJJBeltBadge } from '../ui/BJJBeltBadge';
 import { BJJCheckinModal } from '../bjj/BJJCheckinModal';
@@ -104,7 +105,7 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
   const imc = (currentWeight / (heightM * heightM)).toFixed(1);
 
   const getImcClassification = (val: number) => {
-    if (val < 18.5) return { label: 'Abaixo do peso', color: 'text-amber-600 bg-amber-50 border-amber-200' };
+    if (val < 18.5) return { label: 'Abaixo do peso', color: 'text-amber-700 bg-amber-50 border-amber-200' };
     if (val < 25) return { label: 'Peso Saudável (Eutrofia)', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
     if (val < 30) return { label: 'Sobrepeso / Massa Muscular BJJ', color: 'text-purple-700 bg-purple-50 border-purple-200' };
     return { label: 'Obesidade Grau I', color: 'text-rose-700 bg-rose-50 border-rose-200' };
@@ -164,7 +165,7 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-clean flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
               Jornada Road to Purple Belt
             </span>
             <span className="text-xs text-slate-500 font-medium">Meta: 31/12/2026</span>
@@ -190,7 +191,7 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
             setEditingBjjSession(currentBjjSession);
             setIsBjjModalOpen(true);
           }}
-          className="px-4 py-2.5 bg-gradient-to-r from-purple-700 to-indigo-600 hover:from-purple-800 hover:to-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-2"
+          className="px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-2"
         >
           <Flame size={15} />
           {currentBjjSession ? 'Editar Check-in Tatame' : 'Novo Check-in BJJ (Hoje)'}
@@ -302,62 +303,66 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
       {/* 4. ABA PESO & IMC */}
       {activeSubTab === 'weight' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
-            <h3 className="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
+          <div className="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-clean h-fit">
+            <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
               <Plus size={16} className="text-purple-600" />
               Novo Registro de Pesagem
             </h3>
             <form onSubmit={handleAddWeight} className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-slate-600">Peso (kg)</label>
+                <label className="text-xs font-semibold text-slate-700">Peso (kg)</label>
                 <input
                   type="number"
                   step="0.1"
                   placeholder="ex: 83.5"
                   value={newWeight}
                   onChange={(e) => setNewWeight(e.target.value)}
-                  className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600 transition-all"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-600">Altura (cm)</label>
+                <label className="text-xs font-semibold text-slate-700">Altura (cm)</label>
                 <input
                   type="number"
                   placeholder="ex: 178"
                   value={newHeight}
                   onChange={(e) => setNewHeight(e.target.value)}
-                  className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600 transition-all"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-600">Data</label>
+                <label className="text-xs font-semibold text-slate-700">Data</label>
                 <input
                   type="date"
                   value={weightDate}
                   onChange={(e) => setWeightDate(e.target.value)}
-                  className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-sans focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600 transition-all"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-colors"
+                className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-sm transition-colors"
               >
                 Salvar Pesagem
               </button>
             </form>
           </div>
 
-          <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-clean">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-sm font-bold text-slate-800">Histórico de Pesagens & Evolução</h3>
-                <p className="text-xs text-slate-500">Classificação atual: <span className="font-semibold text-purple-700">{imcInfo.label} (IMC {imc})</span></p>
+                <h3 className="text-sm font-bold text-slate-900">Histórico de Pesagens & Evolução</h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Classificação atual: <span className="font-bold text-purple-700">{imcInfo.label} (IMC {imc})</span>
+                </p>
               </div>
-              <span className="text-xs text-slate-500">Meta: {user.targetWeightKg || 82.5} kg</span>
+              <span className="text-xs font-mono font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg border border-purple-200">
+                Meta: {user.targetWeightKg || 82.5} kg
+              </span>
             </div>
 
             <div className="overflow-x-auto">
@@ -377,17 +382,17 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
                     const calculatedImc = (entry.weightKg / (hM * hM)).toFixed(1);
 
                     return (
-                      <tr key={entry.id} className="hover:bg-slate-50/60">
+                      <tr key={entry.id} className="hover:bg-slate-50/80">
                         <td className="py-2.5 text-slate-700 font-sans">
                           {new Date(entry.date + 'T12:00:00').toLocaleDateString('pt-BR')}
                         </td>
                         <td className="py-2.5 font-bold text-slate-900">{entry.weightKg} kg</td>
-                        <td className="py-2.5 font-semibold text-purple-700">{calculatedImc}</td>
-                        <td className="py-2.5 text-slate-500 font-sans">{entry.notes || '-'}</td>
+                        <td className="py-2.5 font-bold text-purple-700">{calculatedImc}</td>
+                        <td className="py-2.5 text-slate-600 font-sans">{entry.notes || '-'}</td>
                         <td className="py-2.5 text-right">
                           <button
                             onClick={() => onDeleteWeight(entry.id)}
-                            className="p-1 text-slate-400 hover:text-rose-600 rounded"
+                            className="p-1 text-slate-400 hover:text-rose-600 rounded transition-colors"
                           >
                             <Trash2 size={14} />
                           </button>
@@ -404,7 +409,7 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
 
       {/* 5. ABA BIOMARCADORES DE SANGUE */}
       {activeSubTab === 'blood' && (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-clean space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-bold text-slate-900">Painel de Biomarcadores & Exames de Sangue</h3>
@@ -412,7 +417,7 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
             </div>
             <button
               onClick={() => setIsMarkerModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
             >
               <Plus size={14} />
               Novo Biomarcador
@@ -428,20 +433,20 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
                   key={marker.id}
                   className={`p-4 rounded-xl border transition-all ${
                     isOptimal
-                      ? 'border-slate-200 bg-white hover:border-purple-200'
-                      : 'border-amber-200 bg-amber-50/30'
+                      ? 'border-slate-200 bg-white hover:border-purple-300'
+                      : 'border-amber-200 bg-amber-50/40'
                   }`}
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                         {marker.category}
                       </span>
-                      <h4 className="text-xs font-bold text-slate-800 leading-snug mt-0.5">{marker.name}</h4>
+                      <h4 className="text-xs font-bold text-slate-900 leading-snug mt-0.5">{marker.name}</h4>
                     </div>
                     <button
                       onClick={() => onDeleteBloodMarker(marker.id)}
-                      className="text-slate-300 hover:text-rose-500 p-0.5"
+                      className="text-slate-400 hover:text-rose-600 p-0.5 transition-colors"
                     >
                       <Trash2 size={13} />
                     </button>
@@ -462,7 +467,7 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="mt-2 text-[11px] text-slate-400 font-mono">
+                  <div className="mt-2 text-[11px] text-slate-500 font-mono">
                     Faixa alvo: {marker.minOptimal} - {marker.maxOptimal} {marker.unit}
                   </div>
                 </div>
@@ -470,30 +475,40 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
             })}
           </div>
 
+          {/* Modal de Novo Biomarcador */}
           {isMarkerModalOpen && (
             <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
               <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
-                <h3 className="text-base font-bold text-slate-900 mb-4">Adicionar Biomarcador</h3>
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                  <h3 className="text-base font-bold text-slate-900">Adicionar Biomarcador</h3>
+                  <button
+                    onClick={() => setIsMarkerModalOpen(false)}
+                    className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+
                 <form onSubmit={handleAddMarker} className="space-y-3.5">
                   <div>
-                    <label className="text-xs font-semibold text-slate-600">Nome do Exame</label>
+                    <label className="text-xs font-semibold text-slate-700">Nome do Exame</label>
                     <input
                       type="text"
                       placeholder="ex: Ferritina, Testosterona Livre, Vitamina D"
                       value={markerName}
                       onChange={(e) => setMarkerName(e.target.value)}
-                      className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-purple-500"
+                      className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600 transition-all"
                       required
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-xs font-semibold text-slate-600">Categoria</label>
+                      <label className="text-xs font-semibold text-slate-700">Categoria</label>
                       <select
                         value={markerCategory}
                         onChange={(e) => setMarkerCategory(e.target.value as any)}
-                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs"
+                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
                       >
                         <option value="Metabólico">Metabólico</option>
                         <option value="Lipídico">Lipídico</option>
@@ -503,50 +518,50 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-600">Unidade</label>
+                      <label className="text-xs font-semibold text-slate-700">Unidade</label>
                       <input
                         type="text"
                         placeholder="mg/dL, ng/mL"
                         value={markerUnit}
                         onChange={(e) => setMarkerUnit(e.target.value)}
-                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs"
+                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <label className="text-xs font-semibold text-slate-600">Valor</label>
+                      <label className="text-xs font-semibold text-slate-700">Valor</label>
                       <input
                         type="number"
                         step="any"
                         placeholder="85"
                         value={markerValue}
                         onChange={(e) => setMarkerValue(e.target.value)}
-                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono"
+                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
                         required
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-600">Mínimo</label>
+                      <label className="text-xs font-semibold text-slate-700">Mínimo</label>
                       <input
                         type="number"
                         step="any"
                         placeholder="70"
                         value={markerMin}
                         onChange={(e) => setMarkerMin(e.target.value)}
-                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono"
+                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-600">Máximo</label>
+                      <label className="text-xs font-semibold text-slate-700">Máximo</label>
                       <input
                         type="number"
                         step="any"
                         placeholder="99"
                         value={markerMax}
                         onChange={(e) => setMarkerMax(e.target.value)}
-                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono"
+                        className="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
                       />
                     </div>
                   </div>
@@ -555,13 +570,13 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsMarkerModalOpen(false)}
-                      className="flex-1 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                      className="flex-1 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      className="flex-1 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs rounded-xl"
+                      className="flex-1 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all"
                     >
                       Adicionar
                     </button>
