@@ -7,6 +7,7 @@ import {
   Info,
   Pause,
   Play,
+  PlayCircle,
   RotateCcw,
   Sparkles,
   Trash2,
@@ -14,11 +15,13 @@ import {
 } from 'lucide-react';
 import {
   ConditioningSession,
+  TatameExercise,
   TatameExerciseLogEntry,
   TatameWorkoutFrequency,
   TatameWorkoutLevel,
   TatameWorkoutLog
 } from '../../types';
+import { ExerciseMediaModal } from './ExerciseMediaModal';
 import {
   FORCA_NO_TATAME_PROGRAMS,
   KEY_MOVEMENTS_GUIDE,
@@ -72,6 +75,7 @@ export const TatameWorkoutsView: React.FC<TatameWorkoutsViewProps> = ({
   const [selectedFrequency, setSelectedFrequency] = useState<TatameWorkoutFrequency>(2);
   const [selectedSessionId, setSelectedSessionId] = useState<string>('ini-2x-a');
   const [showGuide, setShowGuide] = useState(false);
+  const [previewExercise, setPreviewExercise] = useState<TatameExercise | null>(null);
 
   // Estado da sessão atual
   const [editingLogId, setEditingLogId] = useState<string | null>(null);
@@ -637,14 +641,24 @@ export const TatameWorkoutsView: React.FC<TatameWorkoutsViewProps> = ({
                         </div>
                       </div>
 
-                      <button
-                        onClick={() => startRestTimer(restSecs, ex.name)}
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-300 text-[11px] font-bold text-slate-700 hover:text-purple-700 flex items-center gap-1 flex-shrink-0 transition-colors"
-                        title={`Iniciar descanso de ${ex.rest}`}
-                      >
-                        <Clock className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">{ex.rest}</span>
-                      </button>
+                      <div className="flex items-center gap-1.5 flex-shrink-0">
+                        <button
+                          onClick={() => setPreviewExercise(ex)}
+                          className="px-2.5 py-1.5 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 text-[11px] font-bold text-purple-700 flex items-center gap-1 transition-colors"
+                          title={`Ver execução: ${ex.name}`}
+                        >
+                          <PlayCircle className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">Execução</span>
+                        </button>
+                        <button
+                          onClick={() => startRestTimer(restSecs, ex.name)}
+                          className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-300 text-[11px] font-bold text-slate-700 hover:text-purple-700 flex items-center gap-1 transition-colors"
+                          title={`Iniciar descanso de ${ex.rest}`}
+                        >
+                          <Clock className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">{ex.rest}</span>
+                        </button>
+                      </div>
                     </div>
 
                     {/* Inputs compactos de carga / reps / RPE */}
@@ -889,6 +903,11 @@ export const TatameWorkoutsView: React.FC<TatameWorkoutsViewProps> = ({
           </button>
         </div>
       )}
+
+      <ExerciseMediaModal
+        exercise={previewExercise}
+        onClose={() => setPreviewExercise(null)}
+      />
     </div>
   );
 };
