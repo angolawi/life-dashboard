@@ -4,6 +4,7 @@ import {
   BloodMarker, 
   BJJSession, 
   ConditioningSession, 
+  TatameWorkoutLog,
   DailyNutrition,
   ReadinessCheck,
   UserProfile,
@@ -28,7 +29,7 @@ import {
 import { BJJBeltBadge } from '../ui/BJJBeltBadge';
 import { BJJCheckinModal } from '../bjj/BJJCheckinModal';
 import { BJJSessionsList } from '../bjj/BJJSessionsList';
-import { ConditioningView } from '../conditioning/ConditioningView';
+import { TatameWorkoutsView } from '../bjj/TatameWorkoutsView';
 import { NutritionView } from '../nutrition/NutritionView';
 import { ReadinessCard } from '../today/ReadinessCard';
 
@@ -39,11 +40,14 @@ interface BJJHealthViewProps {
   bloodMarkers: BloodMarker[];
   bjjSessions: BJJSession[];
   conditioningSessions: ConditioningSession[];
+  workoutLogs: TatameWorkoutLog[];
   nutritionLogs: DailyNutrition[];
   readinessLogs: ReadinessCheck[];
   onSaveBjjSession: (session: BJJSession) => void;
   onDeleteBjjSession: (id: string) => void;
   onSaveConditioningSession: (session: ConditioningSession) => void;
+  onSaveWorkoutLog: (log: TatameWorkoutLog) => void;
+  onDeleteWorkoutLog: (id: string) => void;
   onSaveNutritionLog: (log: DailyNutrition) => void;
   onSaveReadinessLog: (check: ReadinessCheck) => void;
   onSaveWeight: (entry: WeightEntry) => void;
@@ -59,11 +63,14 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
   bloodMarkers,
   bjjSessions,
   conditioningSessions,
+  workoutLogs,
   nutritionLogs,
   readinessLogs,
   onSaveBjjSession,
   onDeleteBjjSession,
   onSaveConditioningSession,
+  onSaveWorkoutLog,
+  onDeleteWorkoutLog,
   onSaveNutritionLog,
   onSaveReadinessLog,
   onSaveWeight,
@@ -182,7 +189,7 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
             />
           </div>
           <p className="text-xs text-slate-500 max-w-xl">
-            Integração integral: tatame 12:00, preparação física Samuel Saraiva (6 semanas), nutrição Aline Marinho, mobilidade e indicadores de sangue.
+            Integração integral: tatame 12:00, Workouts (Força no Tatame) & Pilates, nutrição Aline Marinho, mobilidade e indicadores de sangue.
           </p>
         </div>
 
@@ -217,7 +224,7 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
           }`}
         >
           <Dumbbell size={14} />
-          Força (Saraiva) & Pilates
+          Workouts & Pilates
         </button>
 
         <button
@@ -281,12 +288,15 @@ export const BJJHealthView: React.FC<BJJHealthViewProps> = ({
         </div>
       )}
 
-      {/* 2. ABA FORÇA SAMUEL SARAIVA & PILATES */}
+      {/* 2. ABA WORKOUTS (FORÇA NO TATAME) & PILATES */}
       {activeSubTab === 'conditioning' && (
-        <ConditioningView
+        <TatameWorkoutsView
           selectedDate={selectedDate}
-          sessions={conditioningSessions}
-          onSaveSession={onSaveConditioningSession}
+          workoutLogs={workoutLogs}
+          conditioningSessions={conditioningSessions}
+          onSaveWorkoutLog={onSaveWorkoutLog}
+          onDeleteWorkoutLog={onDeleteWorkoutLog}
+          onSaveConditioningSession={onSaveConditioningSession}
         />
       )}
 

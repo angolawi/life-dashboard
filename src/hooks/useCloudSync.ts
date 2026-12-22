@@ -7,6 +7,7 @@ import {
   BloodMarker,
   BJJSession,
   ConditioningSession,
+  TatameWorkoutLog,
   DailyNutrition,
   ReadinessCheck,
   BibleReadingEntry,
@@ -34,6 +35,7 @@ interface UseCloudSyncOptions {
   bloodMarkers: BloodMarker[];
   bjjSessions: BJJSession[];
   conditioningSessions: ConditioningSession[];
+  tatameWorkouts?: TatameWorkoutLog[];
   nutritionLogs: DailyNutrition[];
   readinessLogs: ReadinessCheck[];
   bibleLogs: BibleReadingEntry[];
@@ -61,6 +63,7 @@ export function useCloudSync({
   bloodMarkers,
   bjjSessions,
   conditioningSessions,
+  tatameWorkouts = [],
   nutritionLogs,
   readinessLogs,
   bibleLogs,
@@ -102,6 +105,7 @@ export function useCloudSync({
     bloodMarkers,
     bjjSessions,
     conditioningSessions,
+    tatameWorkouts,
     nutritionLogs,
     readinessLogs,
     bibleLogs,
@@ -122,6 +126,7 @@ export function useCloudSync({
       bloodMarkers,
       bjjSessions,
       conditioningSessions,
+      tatameWorkouts,
       nutritionLogs,
       readinessLogs,
       bibleLogs,
@@ -140,6 +145,7 @@ export function useCloudSync({
     bloodMarkers,
     bjjSessions,
     conditioningSessions,
+    tatameWorkouts,
     nutritionLogs,
     readinessLogs,
     bibleLogs,
@@ -175,6 +181,7 @@ export function useCloudSync({
       bloodMarkers: current.bloodMarkers,
       bjjSessions: current.bjjSessions,
       conditioningSessions: current.conditioningSessions,
+      tatameWorkouts: current.tatameWorkouts,
       nutritionLogs: current.nutritionLogs,
       readinessLogs: current.readinessLogs,
       bibleLogs: current.bibleLogs,

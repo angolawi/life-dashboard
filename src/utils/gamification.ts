@@ -3,6 +3,7 @@ import {
   HabitsMonthState, 
   BJJSession, 
   ConditioningSession, 
+  TatameWorkoutLog,
   BibleReadingEntry, 
   ContributionEntry, 
   UserProfile 
@@ -67,7 +68,8 @@ export function calculateGamificationStats(
   conditioningSessions: ConditioningSession[],
   bibleLogs: BibleReadingEntry[],
   contributions: ContributionEntry[],
-  selectedDate: string
+  selectedDate: string,
+  tatameWorkouts: TatameWorkoutLog[] = []
 ): GamificationStats {
   // 1. Contagem de hábitos completados em todos os meses
   let totalHabitsDone = 0;
@@ -84,19 +86,20 @@ export function calculateGamificationStats(
   // 2. Contagem de outras atividades
   const totalBjjSessions = bjjSessions.length;
   const totalConditioning = conditioningSessions.filter((s) => s.completed).length;
+  const totalWorkouts = tatameWorkouts.length;
   const totalBibleLogs = bibleLogs.filter((b) => b.completed).length;
   const totalContributions = contributions.length;
 
   // 3. Sistema de XP
   // Hábito: 10 XP
   // Treino BJJ: 40 XP
-  // Condicionamento / Pilates: 30 XP
+  // Condicionamento / Pilates / Workout: 30 XP
   // Leitura Bíblica: 20 XP
   // Aporte Financeiro: 50 XP
   const totalXp = 
     (totalHabitsDone * 10) +
     (totalBjjSessions * 40) +
-    (totalConditioning * 30) +
+    ((totalConditioning + totalWorkouts) * 30) +
     (totalBibleLogs * 20) +
     (totalContributions * 50);
 
@@ -128,7 +131,8 @@ export function calculateGamificationStats(
     conditioningSessions, 
     bibleLogs, 
     contributions, 
-    60
+    60,
+    tatameWorkouts
   );
 
   let currentStreak = 0;
@@ -252,7 +256,7 @@ export function calculateGamificationStats(
     currentGlobalStreak: currentStreak,
     bestGlobalStreak: bestStreak,
     todayCompletedCount,
-    totalCompletedActivities: totalHabitsDone + totalBjjSessions + totalConditioning + totalBibleLogs,
+    totalCompletedActivities: totalHabitsDone + totalBjjSessions + totalConditioning + totalWorkouts + totalBibleLogs,
     achievements
   };
 }
@@ -266,14 +270,18 @@ export function generateActivityHeatmapData(
   conditioningSessions: ConditioningSession[],
   bibleLogs: BibleReadingEntry[],
   contributions: ContributionEntry[],
-  daysCount: number = 70 // ~10 semanas
+  daysCount: number = 70, // ~10 semanas
+  tatameWorkouts: TatameWorkoutLog[] = []
 ): DayActivityData[] {
   const result: DayActivityData[] = [];
   const today = new Date();
 
   // Mapeamentos rápidos por data YYYY-MM-DD
   const bjjMap = new Set(bjjSessions.map((b) => b.date));
-  const condMap = new Set(conditioningSessions.filter((c) => c.completed).map((c) => c.date));
+  const condMap = new Set([
+    ...conditioningSessions.filter((c) => c.completed).map((c) => c.date),
+    ...tatameWorkouts.map((w) => w.date)
+  ]);
   const bibleMap = new Set(bibleLogs.filter((b) => b.completed).map((b) => b.date));
   const contMap = new Set(contributions.map((c) => c.date));
 

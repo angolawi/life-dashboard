@@ -53,6 +53,63 @@ export interface ConditioningSession {
   notes: string;
 }
 
+// Workouts "Força no Tatame" (Caderno de Treinos - 002.pdf)
+export type TatameWorkoutLevel = 'INICIANTE' | 'INTERMEDIARIO' | 'AVANCADO';
+export type TatameWorkoutFrequency = 2 | 3 | 4;
+
+export interface TatameExercise {
+  id: string;
+  catalogNumber?: number;
+  name: string;
+  sets: string;
+  repsOrDuration: string;
+  rest: string;
+  rpe?: string;
+  functionalFocus?: string;
+  effortNote?: string;
+}
+
+export interface TatameWorkoutSessionPlan {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  exercises: TatameExercise[];
+}
+
+export interface TatameWorkoutProgram {
+  id: string;
+  level: TatameWorkoutLevel;
+  frequency: TatameWorkoutFrequency;
+  title: string;
+  focus: string;
+  weeklySplitNote: string;
+  progressionRule: string;
+  sessions: TatameWorkoutSessionPlan[];
+}
+
+export interface TatameExerciseLogEntry {
+  exerciseId: string;
+  completed: boolean;
+  loadKg?: number;
+  actualReps?: string;
+  rpe?: number;
+}
+
+export interface TatameWorkoutLog {
+  id: string;
+  date: string; // YYYY-MM-DD
+  programId: string;
+  sessionPlanId: string;
+  sessionTitle: string;
+  level: TatameWorkoutLevel;
+  frequency: TatameWorkoutFrequency;
+  overallRpe: number;
+  entries: TatameExerciseLogEntry[];
+  notes?: string;
+  completedAt: string;
+}
+
 export type NutritionProtocolType = 'DIAS_COM_BJJ' | 'DIAS_SEM_BJJ';
 
 export interface MealOption {

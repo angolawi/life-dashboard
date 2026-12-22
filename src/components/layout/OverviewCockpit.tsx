@@ -12,6 +12,7 @@ import {
   FinanceConfig, 
   BJJSession,
   ConditioningSession,
+  TatameWorkoutLog,
   DailyNutrition,
   AccountabilityNote
 } from '../../types';
@@ -37,6 +38,7 @@ interface OverviewCockpitProps {
   financeConfig: FinanceConfig;
   bjjSessions: BJJSession[];
   conditioningSessions?: ConditioningSession[];
+  tatameWorkouts?: TatameWorkoutLog[];
   nutritionLogs?: DailyNutrition[];
   onSaveNutritionLog?: (log: DailyNutrition) => void;
   accountabilityNotes?: AccountabilityNote[];
@@ -61,6 +63,7 @@ export const OverviewCockpit: React.FC<OverviewCockpitProps> = ({
   financeConfig,
   bjjSessions,
   conditioningSessions = [],
+  tatameWorkouts = [],
   nutritionLogs = [],
   onSaveNutritionLog,
   accountabilityNotes = [],
@@ -78,7 +81,8 @@ export const OverviewCockpit: React.FC<OverviewCockpitProps> = ({
     conditioningSessions,
     bibleLogs,
     contributions,
-    selectedDate
+    selectedDate,
+    tatameWorkouts
   );
 
   // Dados do Heatmap (últimos 70 dias)
@@ -88,7 +92,8 @@ export const OverviewCockpit: React.FC<OverviewCockpitProps> = ({
     conditioningSessions,
     bibleLogs,
     contributions,
-    70
+    70,
+    tatameWorkouts
   );
 
   const currentNutritionLog = nutritionLogs.find((l) => l.date === selectedDate);

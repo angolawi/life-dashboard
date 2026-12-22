@@ -16,6 +16,7 @@ import {
   ContributionEntry,
   BJJSession,
   ConditioningSession,
+  TatameWorkoutLog,
   DailyNutrition,
   ReadinessCheck,
   AccountabilityNote
@@ -89,6 +90,7 @@ export function App() {
       notes: 'Semana 1 concluída descalço. Ênfase no agachamento e core.'
     }
   ]);
+  const [tatameWorkouts, setTatameWorkouts] = useLocalStorage<TatameWorkoutLog[]>('nexus_tatame_workouts', []);
   const [nutritionLogs, setNutritionLogs] = useLocalStorage<DailyNutrition[]>('nexus_nutrition_logs', [
     {
       id: 'nutr-1',
@@ -162,6 +164,7 @@ export function App() {
     if (payload.bloodMarkers) setBloodMarkers(payload.bloodMarkers);
     if (payload.bjjSessions) setBjjSessions(payload.bjjSessions);
     if (payload.conditioningSessions) setConditioningSessions(payload.conditioningSessions);
+    if (payload.tatameWorkouts) setTatameWorkouts(payload.tatameWorkouts);
     if (payload.nutritionLogs) setNutritionLogs(payload.nutritionLogs);
     if (payload.readinessLogs) setReadinessLogs(payload.readinessLogs);
     if (payload.bibleLogs) setBibleLogs(payload.bibleLogs);
@@ -180,6 +183,7 @@ export function App() {
     setBloodMarkers,
     setBjjSessions,
     setConditioningSessions,
+    setTatameWorkouts,
     setNutritionLogs,
     setReadinessLogs,
     setBibleLogs,
@@ -212,6 +216,7 @@ export function App() {
     bloodMarkers,
     bjjSessions,
     conditioningSessions,
+    tatameWorkouts,
     nutritionLogs,
     readinessLogs,
     bibleLogs,
@@ -292,6 +297,26 @@ export function App() {
       }
       return [session, ...prev];
     });
+    markModified();
+  };
+
+  const handleSaveWorkoutLog = (log: TatameWorkoutLog) => {
+    setTatameWorkouts((prev) => {
+      const idx = prev.findIndex(
+        (w) => w.id === log.id || (w.date === log.date && w.sessionPlanId === log.sessionPlanId)
+      );
+      if (idx >= 0) {
+        const copy = [...prev];
+        copy[idx] = log;
+        return copy;
+      }
+      return [log, ...prev];
+    });
+    markModified();
+  };
+
+  const handleDeleteWorkoutLog = (id: string) => {
+    setTatameWorkouts((prev) => prev.filter((w) => w.id !== id));
     markModified();
   };
 
@@ -481,6 +506,7 @@ export function App() {
       bloodMarkers,
       bjjSessions,
       conditioningSessions,
+      tatameWorkouts,
       nutritionLogs,
       readinessLogs,
       bibleLogs,
@@ -513,6 +539,7 @@ export function App() {
         if (data.bloodMarkers) setBloodMarkers(data.bloodMarkers);
         if (data.bjjSessions) setBjjSessions(data.bjjSessions);
         if (data.conditioningSessions) setConditioningSessions(data.conditioningSessions);
+        if (data.tatameWorkouts) setTatameWorkouts(data.tatameWorkouts);
         if (data.nutritionLogs) setNutritionLogs(data.nutritionLogs);
         if (data.readinessLogs) setReadinessLogs(data.readinessLogs);
         if (data.bibleLogs) setBibleLogs(data.bibleLogs);
@@ -565,6 +592,7 @@ export function App() {
             financeConfig={financeConfig}
             bjjSessions={bjjSessions}
             conditioningSessions={conditioningSessions}
+            tatameWorkouts={tatameWorkouts}
             nutritionLogs={nutritionLogs}
             onSaveNutritionLog={handleSaveNutritionLog}
             accountabilityNotes={accountabilityNotes}
@@ -595,11 +623,14 @@ export function App() {
             bloodMarkers={bloodMarkers}
             bjjSessions={bjjSessions}
             conditioningSessions={conditioningSessions}
+            workoutLogs={tatameWorkouts}
             nutritionLogs={nutritionLogs}
             readinessLogs={readinessLogs}
             onSaveBjjSession={handleSaveBjjSession}
             onDeleteBjjSession={handleDeleteBjjSession}
             onSaveConditioningSession={handleSaveConditioningSession}
+            onSaveWorkoutLog={handleSaveWorkoutLog}
+            onDeleteWorkoutLog={handleDeleteWorkoutLog}
             onSaveNutritionLog={handleSaveNutritionLog}
             onSaveReadinessLog={handleSaveReadinessLog}
             onSaveWeight={handleSaveWeight}

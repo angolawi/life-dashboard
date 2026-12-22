@@ -6,6 +6,7 @@ import {
   BloodMarker,
   BJJSession,
   ConditioningSession,
+  TatameWorkoutLog,
   DailyNutrition,
   ReadinessCheck,
   BibleReadingEntry,
@@ -45,6 +46,7 @@ export interface CloudBackupPayload {
   bloodMarkers?: BloodMarker[];
   bjjSessions: BJJSession[];
   conditioningSessions?: ConditioningSession[];
+  tatameWorkouts?: TatameWorkoutLog[];
   nutritionLogs?: DailyNutrition[];
   readinessLogs?: ReadinessCheck[];
   bibleLogs?: BibleReadingEntry[];
@@ -123,6 +125,7 @@ export async function pullFromGist(
     bloodMarkers: parsed.bloodMarkers || [],
     bjjSessions: parsed.bjjSessions || [],
     conditioningSessions: parsed.conditioningSessions || [],
+    tatameWorkouts: parsed.tatameWorkouts || [],
     nutritionLogs: parsed.nutritionLogs || [],
     readinessLogs: parsed.readinessLogs || [],
     bibleLogs: parsed.bibleLogs || [],
